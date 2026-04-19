@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - master
+      - main
+  pull_request:
+    branches:
+      - master
+      - main
+
+env:
+  PROVIDER_VERSION: 0.1.0-alpha.0+dev
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  build-and-test:
+    name: Build and Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install toolchain via mise
+        uses: jdx/mise-action@v2
+        with:
+          experimental: true
+
+      - name: Run tfgen (generate schema)
+        run: make tfgen
+
+      - name: Build SDKs
+        run: make build_sdks
+
+      - name: Test
+        run: make test_provider
+        env:
+          # S3-level acceptance tests require live credentials; skip in CI unless secrets are set.
+          OBJSTO_ACCESS_KEY: ${{ secrets.OBJSTO_ACCESS_KEY }}
+          OBJSTO_SECRET_KEY: ${{ secrets.OBJSTO_SECRET_KEY }}
+          OBJSTO_ENDPOINT:   ${{ secrets.OBJSTO_ENDPOINT }}
+          OBJSTO_REGION:     ${{ secrets.OBJSTO_REGION }}

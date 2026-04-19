@@ -1,0 +1,40 @@
+[tools]
+go     = "1.25"    # pulumi-terraform-bridge v3.126+ requires >= 1.25.8
+pulumi = "latest"
+node   = "24"      # active LTS as of 2026-04
+python = "3.13"
+dotnet = "9"
+
+[env]
+# The fork at github.com/azshoy/terraform-provider-objsto re-exports the
+# provider factory. Mark it private so `go mod` skips the public sumdb and
+# proxy, and resolves the tag directly via git.
+GOPRIVATE = "github.com/azshoy/*"
+
+[tasks.tfgen]
+description = "Regenerate schema.json from the upstream TF provider"
+run = "make tfgen"
+
+[tasks.provider]
+description = "Build the pulumi-resource-objsto binary"
+run = "make provider"
+
+[tasks.build_sdks]
+description = "Generate Go/Python/Node/Dotnet SDKs"
+run = "make build_sdks"
+
+[tasks.install_go_sdk]
+description = "Install the Go SDK locally"
+run = "make install_go_sdk"
+
+[tasks.test]
+description = "Run example tests"
+run = "make test"
+
+[tasks.lint]
+description = "Run golangci-lint on the provider"
+run = "make lint"
+
+[tasks.clean]
+description = "Remove generated files and build artifacts"
+run = "make clean"

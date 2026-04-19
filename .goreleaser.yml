@@ -1,0 +1,62 @@
+version: 2
+
+project_name: pulumi-resource-objsto
+
+before:
+  hooks:
+    - make tfgen
+
+builds:
+  - id: pulumi-resource-objsto
+    binary: pulumi-resource-objsto
+    dir: provider
+    main: ./cmd/pulumi-resource-objsto
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w
+      - -X github.com/azshoy/pulumi-upcloud-objsto/provider/pkg/version.Version={{.Version}}
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ignore:
+      - goos: windows
+        goarch: arm64
+
+archives:
+  - id: default
+    name_template: "{{ .ProjectName }}-v{{ .Version }}-{{ .Os }}-{{ .Arch }}"
+    format: tar.gz
+    format_overrides:
+      - goos: windows
+        format: zip
+    files:
+      - LICENSE
+      - README.md
+
+checksum:
+  name_template: "{{ .ProjectName }}-v{{ .Version }}-checksums.txt"
+  algorithm: sha256
+
+release:
+  github:
+    owner: azshoy
+    name: pulumi-upcloud-objsto
+  draft: false
+  prerelease: auto
+  name_template: "v{{ .Version }}"
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^ci:"
+      - "^chore:"
+      - Merge pull request
+      - Merge branch

@@ -1,0 +1,694 @@
+{
+    "name": "objsto",
+    "displayName": "UpCloud Object Storage",
+    "description": "Pulumi provider for UpCloud S3-compatible Managed Object Storage.",
+    "keywords": [
+        "pulumi",
+        "upcloud",
+        "objsto",
+        "s3",
+        "object-storage",
+        "category/cloud"
+    ],
+    "homepage": "https://github.com/azshoy/pulumi-upcloud-objsto",
+    "license": "Apache-2.0",
+    "attribution": "This Pulumi package is based on the [`objsto` Terraform Provider](https://github.com/UpCloudLtd/terraform-provider-objsto).",
+    "repository": "https://github.com/azshoy/pulumi-upcloud-objsto",
+    "pluginDownloadURL": "https://github.com/azshoy/pulumi-upcloud-objsto/releases/download/v${VERSION}/",
+    "publisher": "azshoy",
+    "meta": {
+        "moduleFormat": "(.*)(?:/[^/]*)"
+    },
+    "language": {
+        "csharp": {
+            "packageReferences": {
+                "Pulumi": "3.*"
+            },
+            "compatibility": "tfbridge20",
+            "rootNamespace": "Azshoy",
+            "respectSchemaVersion": true
+        },
+        "go": {
+            "importBasePath": "github.com/azshoy/pulumi-upcloud-objsto/sdk/go/objsto",
+            "generateResourceContainerTypes": true,
+            "generateExtraInputTypes": true,
+            "respectSchemaVersion": true
+        },
+        "nodejs": {
+            "packageName": "@azshoy/pulumi-objsto",
+            "packageDescription": "Pulumi provider for UpCloud S3-compatible Managed Object Storage.",
+            "readme": "\u003e This provider is a derived work of the [Terraform Provider](https://github.com/UpCloudLtd/terraform-provider-objsto)\n\u003e distributed under [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/). If you encounter a bug or missing feature,\n\u003e first check the [`pulumi-objsto` repo](https://github.com/azshoy/pulumi-upcloud-objsto/issues); however, if that doesn't turn up anything,\n\u003e please consult the source [`terraform-provider-objsto` repo](https://github.com/UpCloudLtd/terraform-provider-objsto/issues).",
+            "compatibility": "tfbridge20",
+            "disableUnionOutputTypes": true,
+            "respectSchemaVersion": true
+        },
+        "python": {
+            "packageName": "pulumi_objsto",
+            "readme": "\u003e This provider is a derived work of the [Terraform Provider](https://github.com/UpCloudLtd/terraform-provider-objsto)\n\u003e distributed under [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/). If you encounter a bug or missing feature,\n\u003e first check the [`pulumi-objsto` repo](https://github.com/azshoy/pulumi-upcloud-objsto/issues); however, if that doesn't turn up anything,\n\u003e please consult the source [`terraform-provider-objsto` repo](https://github.com/UpCloudLtd/terraform-provider-objsto/issues).",
+            "compatibility": "tfbridge20",
+            "respectSchemaVersion": true,
+            "pyproject": {
+                "enabled": true
+            }
+        }
+    },
+    "config": {
+        "variables": {
+            "accessKey": {
+                "type": "string",
+                "description": "Access key for the object storage service. Can also be configured with `OBJSTO_ACCESS_KEY` environment variable.",
+                "defaultInfo": {
+                    "environment": [
+                        "OBJSTO_ACCESS_KEY"
+                    ]
+                },
+                "secret": true
+            },
+            "endpoint": {
+                "type": "string",
+                "description": "S3 endpoint of the object storage service. Can also be configured with `OBJSTO_ENDPOINT` environment variable.",
+                "defaultInfo": {
+                    "environment": [
+                        "OBJSTO_ENDPOINT"
+                    ]
+                }
+            },
+            "region": {
+                "type": "string",
+                "description": "Region of the object storage service. Can also be configured with `OBJSTO_REGION` environment variable.",
+                "defaultInfo": {
+                    "environment": [
+                        "OBJSTO_REGION"
+                    ]
+                }
+            },
+            "secretKey": {
+                "type": "string",
+                "description": "Secret key for the object storage service. Can also be configured with `OBJSTO_SECRET_KEY` environment variable.",
+                "defaultInfo": {
+                    "environment": [
+                        "OBJSTO_SECRET_KEY"
+                    ]
+                },
+                "secret": true
+            }
+        }
+    },
+    "types": {
+        "objsto:index/BucketCorsCorsRule:BucketCorsCorsRule": {
+            "properties": {
+                "allowedHeaders": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The headers to include in `Access-Control-Request-Headers` header.\n"
+                },
+                "allowedMethods": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The allowed HTTP methods for this rule.\n"
+                },
+                "allowedOrigins": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The allowed origins for this rule.\n"
+                },
+                "exposeHeaders": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The headers to include in the `Access-Control-Expose-Headers` header.\n"
+                },
+                "id": {
+                    "type": "string",
+                    "description": "The identifier of the rule.\n"
+                },
+                "maxAgeSeconds": {
+                    "type": "integer",
+                    "description": "The cache time in seconds.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "allowedMethods",
+                "allowedOrigins"
+            ]
+        },
+        "objsto:index/BucketLifecycleRule:BucketLifecycleRule": {
+            "properties": {
+                "expiration": {
+                    "$ref": "#/types/objsto:index/BucketLifecycleRuleExpiration:BucketLifecycleRuleExpiration",
+                    "description": "The expiration of the object.\n"
+                },
+                "filter": {
+                    "$ref": "#/types/objsto:index/BucketLifecycleRuleFilter:BucketLifecycleRuleFilter",
+                    "description": "A filter to select object that the rule applies to.\n"
+                },
+                "id": {
+                    "type": "string",
+                    "description": "The identifier of the rule.\n"
+                },
+                "noncurrentVersionExpiration": {
+                    "$ref": "#/types/objsto:index/BucketLifecycleRuleNoncurrentVersionExpiration:BucketLifecycleRuleNoncurrentVersionExpiration",
+                    "description": "The expiration of the noncurrent versions of the object.\n"
+                },
+                "status": {
+                    "type": "string",
+                    "description": "The status of the rule.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "filter",
+                "id"
+            ],
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "filter",
+                        "id",
+                        "status"
+                    ]
+                }
+            }
+        },
+        "objsto:index/BucketLifecycleRuleExpiration:BucketLifecycleRuleExpiration": {
+            "properties": {
+                "date": {
+                    "type": "string",
+                    "description": "The date of the expiration.\n"
+                },
+                "days": {
+                    "type": "integer",
+                    "description": "The number of days until expiration.\n"
+                }
+            },
+            "type": "object"
+        },
+        "objsto:index/BucketLifecycleRuleFilter:BucketLifecycleRuleFilter": {
+            "properties": {
+                "and": {
+                    "$ref": "#/types/objsto:index/BucketLifecycleRuleFilterAnd:BucketLifecycleRuleFilterAnd",
+                    "description": "A logical AND filter.\n"
+                },
+                "objectSizeLargerThan": {
+                    "type": "integer",
+                    "description": "The minimum object size in bytes.\n"
+                },
+                "objectSizeLessThan": {
+                    "type": "integer",
+                    "description": "The maximum object size in bytes.\n"
+                },
+                "prefix": {
+                    "type": "string",
+                    "description": "The prefix of the object key.\n"
+                },
+                "tag": {
+                    "$ref": "#/types/objsto:index/BucketLifecycleRuleFilterTag:BucketLifecycleRuleFilterTag",
+                    "description": "The tag of the object.\n"
+                }
+            },
+            "type": "object"
+        },
+        "objsto:index/BucketLifecycleRuleFilterAnd:BucketLifecycleRuleFilterAnd": {
+            "properties": {
+                "objectSizeLargerThan": {
+                    "type": "integer",
+                    "description": "The minimum object size in bytes.\n"
+                },
+                "objectSizeLessThan": {
+                    "type": "integer",
+                    "description": "The maximum object size in bytes.\n"
+                },
+                "prefix": {
+                    "type": "string",
+                    "description": "The prefix of the object key.\n"
+                },
+                "tags": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "The tags of the object.\n"
+                }
+            },
+            "type": "object"
+        },
+        "objsto:index/BucketLifecycleRuleFilterTag:BucketLifecycleRuleFilterTag": {
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "The key of the tag.\n"
+                },
+                "value": {
+                    "type": "string",
+                    "description": "The value of the tag.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "key",
+                "value"
+            ]
+        },
+        "objsto:index/BucketLifecycleRuleNoncurrentVersionExpiration:BucketLifecycleRuleNoncurrentVersionExpiration": {
+            "properties": {
+                "newerNoncurrentVersions": {
+                    "type": "integer",
+                    "description": "The number of newer noncurrent versions.\n"
+                },
+                "noncurrentDays": {
+                    "type": "integer",
+                    "description": "The number of days until expiration of the noncurrent versions.\n"
+                }
+            },
+            "type": "object"
+        },
+        "objsto:index/BucketVersioningVersioningConfiguration:BucketVersioningVersioningConfiguration": {
+            "properties": {
+                "status": {
+                    "type": "string",
+                    "description": "The versioning status of the bucket.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "status"
+            ]
+        }
+    },
+    "provider": {
+        "description": "The provider type for the objsto package. By default, resources use package-wide configuration\nsettings, however an explicit `Provider` instance may be created and passed during resource\nconstruction to achieve fine-grained programmatic control over provider settings. See the\n[documentation](https://www.pulumi.com/docs/reference/programming-model/#providers) for more information.\n",
+        "properties": {
+            "accessKey": {
+                "type": "string",
+                "description": "Access key for the object storage service. Can also be configured with `OBJSTO_ACCESS_KEY` environment variable.",
+                "secret": true
+            },
+            "endpoint": {
+                "type": "string",
+                "description": "S3 endpoint of the object storage service. Can also be configured with `OBJSTO_ENDPOINT` environment variable."
+            },
+            "region": {
+                "type": "string",
+                "description": "Region of the object storage service. Can also be configured with `OBJSTO_REGION` environment variable."
+            },
+            "secretKey": {
+                "type": "string",
+                "description": "Secret key for the object storage service. Can also be configured with `OBJSTO_SECRET_KEY` environment variable.",
+                "secret": true
+            }
+        },
+        "inputProperties": {
+            "accessKey": {
+                "type": "string",
+                "description": "Access key for the object storage service. Can also be configured with `OBJSTO_ACCESS_KEY` environment variable.",
+                "defaultInfo": {
+                    "environment": [
+                        "OBJSTO_ACCESS_KEY"
+                    ]
+                },
+                "secret": true
+            },
+            "endpoint": {
+                "type": "string",
+                "description": "S3 endpoint of the object storage service. Can also be configured with `OBJSTO_ENDPOINT` environment variable.",
+                "defaultInfo": {
+                    "environment": [
+                        "OBJSTO_ENDPOINT"
+                    ]
+                }
+            },
+            "region": {
+                "type": "string",
+                "description": "Region of the object storage service. Can also be configured with `OBJSTO_REGION` environment variable.",
+                "defaultInfo": {
+                    "environment": [
+                        "OBJSTO_REGION"
+                    ]
+                }
+            },
+            "secretKey": {
+                "type": "string",
+                "description": "Secret key for the object storage service. Can also be configured with `OBJSTO_SECRET_KEY` environment variable.",
+                "defaultInfo": {
+                    "environment": [
+                        "OBJSTO_SECRET_KEY"
+                    ]
+                },
+                "secret": true
+            }
+        },
+        "methods": {
+            "terraformConfig": "pulumi:providers:objsto/terraformConfig"
+        }
+    },
+    "resources": {
+        "objsto:index/bucket:Bucket": {
+            "description": "A bucket resource that represents a bucket in an object storage service.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as objsto from \"@azshoy/pulumi-objsto\";\n\nconst example = new objsto.Bucket(\"example\", {bucket: \"example\"});\n```\n```python\nimport pulumi\nimport pulumi_objsto as objsto\n\nexample = objsto.Bucket(\"example\", bucket=\"example\")\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Objsto = Azshoy.Objsto;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = new Objsto.Index.Bucket(\"example\", new()\n    {\n        Bucket = \"example\",\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/azshoy/pulumi-upcloud-objsto/sdk/go/objsto\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\t_, err := objsto.NewBucket(ctx, \"example\", \u0026objsto.BucketArgs{\n\t\t\tBucket: pulumi.String(\"example\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.objsto.Bucket;\nimport com.pulumi.objsto.BucketArgs;\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var example = new Bucket(\"example\", BucketArgs.builder()\n            .bucket(\"example\")\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  example:\n    type: objsto:Bucket\n    properties:\n      bucket: example\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "properties": {
+                "arn": {
+                    "type": "string",
+                    "description": "The ARN of the bucket. Can be used when referencing the bucket in policy documents."
+                },
+                "bucket": {
+                    "type": "string",
+                    "description": "The name of the bucket."
+                }
+            },
+            "required": [
+                "arn",
+                "bucket"
+            ],
+            "inputProperties": {
+                "bucket": {
+                    "type": "string",
+                    "description": "The name of the bucket."
+                }
+            },
+            "requiredInputs": [
+                "bucket"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Bucket resources.\n",
+                "properties": {
+                    "arn": {
+                        "type": "string",
+                        "description": "The ARN of the bucket. Can be used when referencing the bucket in policy documents."
+                    },
+                    "bucket": {
+                        "type": "string",
+                        "description": "The name of the bucket."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "objsto:index/bucketCors:BucketCors": {
+            "description": "A bucket CORS configuration resource. Note that there can only be one CORS configuration per bucket.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as objsto from \"@azshoy/pulumi-objsto\";\n\nconst example = new objsto.Bucket(\"example\", {bucket: \"example\"});\nconst exampleBucketCors = new objsto.BucketCors(\"example\", {\n    bucket: example.bucket,\n    corsRules: [{\n        allowedHeaders: [\"*\"],\n        allowedMethods: [\n            \"GET\",\n            \"HEAD\",\n            \"DELETE\",\n            \"PUT\",\n            \"POST\",\n        ],\n        allowedOrigins: [\"*\"],\n        exposeHeaders: [\"x-amz-server-side-encryption\"],\n        maxAgeSeconds: 3000,\n    }],\n});\n```\n```python\nimport pulumi\nimport pulumi_objsto as objsto\n\nexample = objsto.Bucket(\"example\", bucket=\"example\")\nexample_bucket_cors = objsto.BucketCors(\"example\",\n    bucket=example.bucket,\n    cors_rules=[{\n        \"allowed_headers\": [\"*\"],\n        \"allowed_methods\": [\n            \"GET\",\n            \"HEAD\",\n            \"DELETE\",\n            \"PUT\",\n            \"POST\",\n        ],\n        \"allowed_origins\": [\"*\"],\n        \"expose_headers\": [\"x-amz-server-side-encryption\"],\n        \"max_age_seconds\": 3000,\n    }])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Objsto = Azshoy.Objsto;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = new Objsto.Index.Bucket(\"example\", new()\n    {\n        Bucket = \"example\",\n    });\n\n    var exampleBucketCors = new Objsto.Index.BucketCors(\"example\", new()\n    {\n        Bucket = example.Bucket,\n        CorsRules = new[]\n        {\n            new Objsto.Inputs.BucketCorsCorsRuleArgs\n            {\n                AllowedHeaders = new[]\n                {\n                    \"*\",\n                },\n                AllowedMethods = new[]\n                {\n                    \"GET\",\n                    \"HEAD\",\n                    \"DELETE\",\n                    \"PUT\",\n                    \"POST\",\n                },\n                AllowedOrigins = new[]\n                {\n                    \"*\",\n                },\n                ExposeHeaders = new[]\n                {\n                    \"x-amz-server-side-encryption\",\n                },\n                MaxAgeSeconds = 3000,\n            },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/azshoy/pulumi-upcloud-objsto/sdk/go/objsto\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\texample, err := objsto.NewBucket(ctx, \"example\", \u0026objsto.BucketArgs{\n\t\t\tBucket: pulumi.String(\"example\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = objsto.NewBucketCors(ctx, \"example\", \u0026objsto.BucketCorsArgs{\n\t\t\tBucket: example.Bucket,\n\t\t\tCorsRules: objsto.BucketCorsCorsRuleArray{\n\t\t\t\t\u0026objsto.BucketCorsCorsRuleArgs{\n\t\t\t\t\tAllowedHeaders: pulumi.StringArray{\n\t\t\t\t\t\tpulumi.String(\"*\"),\n\t\t\t\t\t},\n\t\t\t\t\tAllowedMethods: pulumi.StringArray{\n\t\t\t\t\t\tpulumi.String(\"GET\"),\n\t\t\t\t\t\tpulumi.String(\"HEAD\"),\n\t\t\t\t\t\tpulumi.String(\"DELETE\"),\n\t\t\t\t\t\tpulumi.String(\"PUT\"),\n\t\t\t\t\t\tpulumi.String(\"POST\"),\n\t\t\t\t\t},\n\t\t\t\t\tAllowedOrigins: pulumi.StringArray{\n\t\t\t\t\t\tpulumi.String(\"*\"),\n\t\t\t\t\t},\n\t\t\t\t\tExposeHeaders: pulumi.StringArray{\n\t\t\t\t\t\tpulumi.String(\"x-amz-server-side-encryption\"),\n\t\t\t\t\t},\n\t\t\t\t\tMaxAgeSeconds: pulumi.Int(3000),\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.objsto.Bucket;\nimport com.pulumi.objsto.BucketArgs;\nimport com.pulumi.objsto.BucketCors;\nimport com.pulumi.objsto.BucketCorsArgs;\nimport com.pulumi.objsto.inputs.BucketCorsCorsRuleArgs;\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var example = new Bucket(\"example\", BucketArgs.builder()\n            .bucket(\"example\")\n            .build());\n\n        var exampleBucketCors = new BucketCors(\"exampleBucketCors\", BucketCorsArgs.builder()\n            .bucket(example.bucket())\n            .corsRules(BucketCorsCorsRuleArgs.builder()\n                .allowedHeaders(\"*\")\n                .allowedMethods(                \n                    \"GET\",\n                    \"HEAD\",\n                    \"DELETE\",\n                    \"PUT\",\n                    \"POST\")\n                .allowedOrigins(\"*\")\n                .exposeHeaders(\"x-amz-server-side-encryption\")\n                .maxAgeSeconds(3000)\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  example:\n    type: objsto:Bucket\n    properties:\n      bucket: example\n  exampleBucketCors:\n    type: objsto:BucketCors\n    name: example\n    properties:\n      bucket: ${example.bucket}\n      corsRules:\n        - allowedHeaders:\n            - '*'\n          allowedMethods:\n            - GET\n            - HEAD\n            - DELETE\n            - PUT\n            - POST\n          allowedOrigins:\n            - '*'\n          exposeHeaders:\n            - x-amz-server-side-encryption\n          maxAgeSeconds: 3000\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "properties": {
+                "bucket": {
+                    "type": "string",
+                    "description": "The name of the bucket for which to configure the CORS."
+                },
+                "corsRules": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/objsto:index/BucketCorsCorsRule:BucketCorsCorsRule"
+                    },
+                    "description": "A CORS rule to apply to the bucket."
+                }
+            },
+            "required": [
+                "bucket"
+            ],
+            "inputProperties": {
+                "bucket": {
+                    "type": "string",
+                    "description": "The name of the bucket for which to configure the CORS."
+                },
+                "corsRules": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/objsto:index/BucketCorsCorsRule:BucketCorsCorsRule"
+                    },
+                    "description": "A CORS rule to apply to the bucket."
+                }
+            },
+            "requiredInputs": [
+                "bucket"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering BucketCors resources.\n",
+                "properties": {
+                    "bucket": {
+                        "type": "string",
+                        "description": "The name of the bucket for which to configure the CORS."
+                    },
+                    "corsRules": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/objsto:index/BucketCorsCorsRule:BucketCorsCorsRule"
+                        },
+                        "description": "A CORS rule to apply to the bucket."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "objsto:index/bucketLifecycle:BucketLifecycle": {
+            "description": "A bucket lifecycle configuration resource. Note that there can only be one lifecycle configuration per bucket.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as objsto from \"@azshoy/pulumi-objsto\";\n\nconst example = new objsto.Bucket(\"example\", {bucket: \"example\"});\nconst exampleBucketLifecycle = new objsto.BucketLifecycle(\"example\", {\n    bucket: example.bucket,\n    rules: [\n        {\n            id: \"Expire non-current versions after 7 days\",\n            filter: {\n                prefix: \"\",\n            },\n            noncurrentVersionExpiration: {\n                noncurrentDays: 7,\n            },\n        },\n        {\n            id: \"Expire all objects with status=completed tag\",\n            filter: {\n                tag: {\n                    key: \"status\",\n                    value: \"completed\",\n                },\n            },\n            expiration: {\n                date: \"2024-01-01T00:00:00Z\",\n            },\n        },\n    ],\n});\n```\n```python\nimport pulumi\nimport pulumi_objsto as objsto\n\nexample = objsto.Bucket(\"example\", bucket=\"example\")\nexample_bucket_lifecycle = objsto.BucketLifecycle(\"example\",\n    bucket=example.bucket,\n    rules=[\n        {\n            \"id\": \"Expire non-current versions after 7 days\",\n            \"filter\": {\n                \"prefix\": \"\",\n            },\n            \"noncurrent_version_expiration\": {\n                \"noncurrent_days\": 7,\n            },\n        },\n        {\n            \"id\": \"Expire all objects with status=completed tag\",\n            \"filter\": {\n                \"tag\": {\n                    \"key\": \"status\",\n                    \"value\": \"completed\",\n                },\n            },\n            \"expiration\": {\n                \"date\": \"2024-01-01T00:00:00Z\",\n            },\n        },\n    ])\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Objsto = Azshoy.Objsto;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = new Objsto.Index.Bucket(\"example\", new()\n    {\n        Bucket = \"example\",\n    });\n\n    var exampleBucketLifecycle = new Objsto.Index.BucketLifecycle(\"example\", new()\n    {\n        Bucket = example.Bucket,\n        Rules = new[]\n        {\n            new Objsto.Inputs.BucketLifecycleRuleArgs\n            {\n                Id = \"Expire non-current versions after 7 days\",\n                Filter = new Objsto.Inputs.BucketLifecycleRuleFilterArgs\n                {\n                    Prefix = \"\",\n                },\n                NoncurrentVersionExpiration = new Objsto.Inputs.BucketLifecycleRuleNoncurrentVersionExpirationArgs\n                {\n                    NoncurrentDays = 7,\n                },\n            },\n            new Objsto.Inputs.BucketLifecycleRuleArgs\n            {\n                Id = \"Expire all objects with status=completed tag\",\n                Filter = new Objsto.Inputs.BucketLifecycleRuleFilterArgs\n                {\n                    Tag = new Objsto.Inputs.BucketLifecycleRuleFilterTagArgs\n                    {\n                        Key = \"status\",\n                        Value = \"completed\",\n                    },\n                },\n                Expiration = new Objsto.Inputs.BucketLifecycleRuleExpirationArgs\n                {\n                    Date = \"2024-01-01T00:00:00Z\",\n                },\n            },\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/azshoy/pulumi-upcloud-objsto/sdk/go/objsto\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\texample, err := objsto.NewBucket(ctx, \"example\", \u0026objsto.BucketArgs{\n\t\t\tBucket: pulumi.String(\"example\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = objsto.NewBucketLifecycle(ctx, \"example\", \u0026objsto.BucketLifecycleArgs{\n\t\t\tBucket: example.Bucket,\n\t\t\tRules: objsto.BucketLifecycleRuleArray{\n\t\t\t\t\u0026objsto.BucketLifecycleRuleArgs{\n\t\t\t\t\tId: pulumi.String(\"Expire non-current versions after 7 days\"),\n\t\t\t\t\tFilter: \u0026objsto.BucketLifecycleRuleFilterArgs{\n\t\t\t\t\t\tPrefix: pulumi.String(\"\"),\n\t\t\t\t\t},\n\t\t\t\t\tNoncurrentVersionExpiration: \u0026objsto.BucketLifecycleRuleNoncurrentVersionExpirationArgs{\n\t\t\t\t\t\tNoncurrentDays: pulumi.Int(7),\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t\t\u0026objsto.BucketLifecycleRuleArgs{\n\t\t\t\t\tId: pulumi.String(\"Expire all objects with status=completed tag\"),\n\t\t\t\t\tFilter: \u0026objsto.BucketLifecycleRuleFilterArgs{\n\t\t\t\t\t\tTag: \u0026objsto.BucketLifecycleRuleFilterTagArgs{\n\t\t\t\t\t\t\tKey:   pulumi.String(\"status\"),\n\t\t\t\t\t\t\tValue: pulumi.String(\"completed\"),\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t\tExpiration: \u0026objsto.BucketLifecycleRuleExpirationArgs{\n\t\t\t\t\t\tDate: pulumi.String(\"2024-01-01T00:00:00Z\"),\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.objsto.Bucket;\nimport com.pulumi.objsto.BucketArgs;\nimport com.pulumi.objsto.BucketLifecycle;\nimport com.pulumi.objsto.BucketLifecycleArgs;\nimport com.pulumi.objsto.inputs.BucketLifecycleRuleArgs;\nimport com.pulumi.objsto.inputs.BucketLifecycleRuleFilterArgs;\nimport com.pulumi.objsto.inputs.BucketLifecycleRuleNoncurrentVersionExpirationArgs;\nimport com.pulumi.objsto.inputs.BucketLifecycleRuleFilterTagArgs;\nimport com.pulumi.objsto.inputs.BucketLifecycleRuleExpirationArgs;\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var example = new Bucket(\"example\", BucketArgs.builder()\n            .bucket(\"example\")\n            .build());\n\n        var exampleBucketLifecycle = new BucketLifecycle(\"exampleBucketLifecycle\", BucketLifecycleArgs.builder()\n            .bucket(example.bucket())\n            .rules(            \n                BucketLifecycleRuleArgs.builder()\n                    .id(\"Expire non-current versions after 7 days\")\n                    .filter(BucketLifecycleRuleFilterArgs.builder()\n                        .prefix(\"\")\n                        .build())\n                    .noncurrentVersionExpiration(BucketLifecycleRuleNoncurrentVersionExpirationArgs.builder()\n                        .noncurrentDays(7)\n                        .build())\n                    .build(),\n                BucketLifecycleRuleArgs.builder()\n                    .id(\"Expire all objects with status=completed tag\")\n                    .filter(BucketLifecycleRuleFilterArgs.builder()\n                        .tag(BucketLifecycleRuleFilterTagArgs.builder()\n                            .key(\"status\")\n                            .value(\"completed\")\n                            .build())\n                        .build())\n                    .expiration(BucketLifecycleRuleExpirationArgs.builder()\n                        .date(\"2024-01-01T00:00:00Z\")\n                        .build())\n                    .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  example:\n    type: objsto:Bucket\n    properties:\n      bucket: example\n  exampleBucketLifecycle:\n    type: objsto:BucketLifecycle\n    name: example\n    properties:\n      bucket: ${example.bucket}\n      rules:\n        - id: Expire non-current versions after 7 days\n          filter:\n            prefix: \"\"\n          noncurrentVersionExpiration:\n            noncurrentDays: 7\n        - id: Expire all objects with status=completed tag\n          filter:\n            tag:\n              key: status\n              value: completed\n          expiration:\n            date: 2024-01-01T00:00:00Z\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "properties": {
+                "bucket": {
+                    "type": "string",
+                    "description": "The name of the bucket for which to configure the lifecycle policy."
+                },
+                "rules": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/objsto:index/BucketLifecycleRule:BucketLifecycleRule"
+                    },
+                    "description": "The lifecycle rules to apply to the bucket."
+                }
+            },
+            "required": [
+                "bucket"
+            ],
+            "inputProperties": {
+                "bucket": {
+                    "type": "string",
+                    "description": "The name of the bucket for which to configure the lifecycle policy."
+                },
+                "rules": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/objsto:index/BucketLifecycleRule:BucketLifecycleRule"
+                    },
+                    "description": "The lifecycle rules to apply to the bucket."
+                }
+            },
+            "requiredInputs": [
+                "bucket"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering BucketLifecycle resources.\n",
+                "properties": {
+                    "bucket": {
+                        "type": "string",
+                        "description": "The name of the bucket for which to configure the lifecycle policy."
+                    },
+                    "rules": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/objsto:index/BucketLifecycleRule:BucketLifecycleRule"
+                        },
+                        "description": "The lifecycle rules to apply to the bucket."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "objsto:index/bucketPolicy:BucketPolicy": {
+            "description": "A bucket policy resource that represents a bucket policy in an object storage service.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as objsto from \"@azshoy/pulumi-objsto\";\n\nconst example = new objsto.Bucket(\"example\", {bucket: \"example\"});\n// Allow anonymous read access to the bucket\nconst exampleBucketPolicy = new objsto.BucketPolicy(\"example\", {\n    bucket: example.bucket,\n    policy: pulumi.jsonStringify({\n        Version: \"2012-10-17\",\n        Statement: [\n            {\n                Principal: {\n                    AWS: [\"*\"],\n                },\n                Effect: \"Allow\",\n                Action: [\n                    \"s3:GetBucketLocation\",\n                    \"s3:ListBucket\",\n                ],\n                Resource: [example.arn],\n            },\n            {\n                Principal: {\n                    AWS: [\"*\"],\n                },\n                Effect: \"Allow\",\n                Action: [\"s3:GetObject\"],\n                Resource: [pulumi.interpolate`${example.arn}/*`],\n            },\n        ],\n    }),\n});\n```\n```python\nimport pulumi\nimport json\nimport pulumi_objsto as objsto\n\nexample = objsto.Bucket(\"example\", bucket=\"example\")\n# Allow anonymous read access to the bucket\nexample_bucket_policy = objsto.BucketPolicy(\"example\",\n    bucket=example.bucket,\n    policy=pulumi.Output.json_dumps({\n        \"Version\": \"2012-10-17\",\n        \"Statement\": [\n            {\n                \"Principal\": {\n                    \"AWS\": [\"*\"],\n                },\n                \"Effect\": \"Allow\",\n                \"Action\": [\n                    \"s3:GetBucketLocation\",\n                    \"s3:ListBucket\",\n                ],\n                \"Resource\": [example.arn],\n            },\n            {\n                \"Principal\": {\n                    \"AWS\": [\"*\"],\n                },\n                \"Effect\": \"Allow\",\n                \"Action\": [\"s3:GetObject\"],\n                \"Resource\": [example.arn.apply(lambda arn: f\"{arn}/*\")],\n            },\n        ],\n    }))\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.Text.Json;\nusing Pulumi;\nusing Objsto = Azshoy.Objsto;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = new Objsto.Index.Bucket(\"example\", new()\n    {\n        Bucket = \"example\",\n    });\n\n    // Allow anonymous read access to the bucket\n    var exampleBucketPolicy = new Objsto.Index.BucketPolicy(\"example\", new()\n    {\n        Bucket = example.Bucket,\n        Policy = Output.JsonSerialize(Output.Create(new Dictionary\u003cstring, object?\u003e\n        {\n            [\"Version\"] = \"2012-10-17\",\n            [\"Statement\"] = new[]\n            {\n                new Dictionary\u003cstring, object?\u003e\n                {\n                    [\"Principal\"] = new Dictionary\u003cstring, object?\u003e\n                    {\n                        [\"AWS\"] = new[]\n                        {\n                            \"*\",\n                        },\n                    },\n                    [\"Effect\"] = \"Allow\",\n                    [\"Action\"] = new[]\n                    {\n                        \"s3:GetBucketLocation\",\n                        \"s3:ListBucket\",\n                    },\n                    [\"Resource\"] = new[]\n                    {\n                        example.Arn,\n                    },\n                },\n                new Dictionary\u003cstring, object?\u003e\n                {\n                    [\"Principal\"] = new Dictionary\u003cstring, object?\u003e\n                    {\n                        [\"AWS\"] = new[]\n                        {\n                            \"*\",\n                        },\n                    },\n                    [\"Effect\"] = \"Allow\",\n                    [\"Action\"] = new[]\n                    {\n                        \"s3:GetObject\",\n                    },\n                    [\"Resource\"] = new[]\n                    {\n                        example.Arn.Apply(arn =\u003e $\"{arn}/*\"),\n                    },\n                },\n            },\n        })),\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"encoding/json\"\n\t\"fmt\"\n\n\t\"github.com/azshoy/pulumi-upcloud-objsto/sdk/go/objsto\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\texample, err := objsto.NewBucket(ctx, \"example\", \u0026objsto.BucketArgs{\n\t\t\tBucket: pulumi.String(\"example\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t// Allow anonymous read access to the bucket\n\t\t_, err = objsto.NewBucketPolicy(ctx, \"example\", \u0026objsto.BucketPolicyArgs{\n\t\t\tBucket: example.Bucket,\n\t\t\tPolicy: pulumi.All(example.Arn, example.Arn).ApplyT(func(_args []interface{}) (string, error) {\n\t\t\t\texampleArn := _args[0].(string)\n\t\t\t\texampleArn1 := _args[1].(string)\n\t\t\t\tvar _zero string\n\t\t\t\ttmpJSON0, err := json.Marshal(map[string]interface{}{\n\t\t\t\t\t\"Version\": \"2012-10-17\",\n\t\t\t\t\t\"Statement\": []interface{}{\n\t\t\t\t\t\tmap[string]interface{}{\n\t\t\t\t\t\t\t\"Principal\": map[string]interface{}{\n\t\t\t\t\t\t\t\t\"AWS\": []string{\n\t\t\t\t\t\t\t\t\t\"*\",\n\t\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t\"Effect\": \"Allow\",\n\t\t\t\t\t\t\t\"Action\": []string{\n\t\t\t\t\t\t\t\t\"s3:GetBucketLocation\",\n\t\t\t\t\t\t\t\t\"s3:ListBucket\",\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t\"Resource\": []string{\n\t\t\t\t\t\t\t\texampleArn,\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t},\n\t\t\t\t\t\tmap[string]interface{}{\n\t\t\t\t\t\t\t\"Principal\": map[string]interface{}{\n\t\t\t\t\t\t\t\t\"AWS\": []string{\n\t\t\t\t\t\t\t\t\t\"*\",\n\t\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t\"Effect\": \"Allow\",\n\t\t\t\t\t\t\t\"Action\": []string{\n\t\t\t\t\t\t\t\t\"s3:GetObject\",\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t\"Resource\": []string{\n\t\t\t\t\t\t\t\tfmt.Sprintf(\"%v/*\", exampleArn1),\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t})\n\t\t\t\tif err != nil {\n\t\t\t\t\treturn _zero, err\n\t\t\t\t}\n\t\t\t\tjson0 := string(tmpJSON0)\n\t\t\t\treturn json0, nil\n\t\t\t}).(pulumi.StringOutput),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.objsto.Bucket;\nimport com.pulumi.objsto.BucketArgs;\nimport com.pulumi.objsto.BucketPolicy;\nimport com.pulumi.objsto.BucketPolicyArgs;\nimport static com.pulumi.codegen.internal.Serialization.*;\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var example = new Bucket(\"example\", BucketArgs.builder()\n            .bucket(\"example\")\n            .build());\n\n        // Allow anonymous read access to the bucket\n        var exampleBucketPolicy = new BucketPolicy(\"exampleBucketPolicy\", BucketPolicyArgs.builder()\n            .bucket(example.bucket())\n            .policy(Output.tuple(example.arn(), example.arn()).applyValue(values -\u003e {\n                var exampleArn = values.t1;\n                var exampleArn1 = values.t2;\n                return serializeJson(\n                    jsonObject(\n                        jsonProperty(\"Version\", \"2012-10-17\"),\n                        jsonProperty(\"Statement\", jsonArray(\n                            jsonObject(\n                                jsonProperty(\"Principal\", jsonObject(\n                                    jsonProperty(\"AWS\", jsonArray(\"*\"))\n                                )),\n                                jsonProperty(\"Effect\", \"Allow\"),\n                                jsonProperty(\"Action\", jsonArray(\n                                    \"s3:GetBucketLocation\", \n                                    \"s3:ListBucket\"\n                                )),\n                                jsonProperty(\"Resource\", jsonArray(exampleArn))\n                            ), \n                            jsonObject(\n                                jsonProperty(\"Principal\", jsonObject(\n                                    jsonProperty(\"AWS\", jsonArray(\"*\"))\n                                )),\n                                jsonProperty(\"Effect\", \"Allow\"),\n                                jsonProperty(\"Action\", jsonArray(\"s3:GetObject\")),\n                                jsonProperty(\"Resource\", jsonArray(String.format(\"%s/*\", exampleArn1)))\n                            )\n                        ))\n                    ));\n            }))\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  example:\n    type: objsto:Bucket\n    properties:\n      bucket: example\n  # Allow anonymous read access to the bucket\n  exampleBucketPolicy:\n    type: objsto:BucketPolicy\n    name: example\n    properties:\n      bucket: ${example.bucket}\n      policy:\n        fn::toJSON:\n          Version: 2012-10-17\n          Statement:\n            - Principal:\n                AWS:\n                  - '*'\n              Effect: Allow\n              Action:\n                - s3:GetBucketLocation\n                - s3:ListBucket\n              Resource:\n                - ${example.arn}\n            - Principal:\n                AWS:\n                  - '*'\n              Effect: Allow\n              Action:\n                - s3:GetObject\n              Resource:\n                - ${example.arn}/*\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "properties": {
+                "bucket": {
+                    "type": "string",
+                    "description": "The name of the bucket."
+                },
+                "policy": {
+                    "type": "string",
+                    "description": "The policy to attach to the bucket."
+                }
+            },
+            "required": [
+                "bucket",
+                "policy"
+            ],
+            "inputProperties": {
+                "bucket": {
+                    "type": "string",
+                    "description": "The name of the bucket."
+                },
+                "policy": {
+                    "type": "string",
+                    "description": "The policy to attach to the bucket."
+                }
+            },
+            "requiredInputs": [
+                "bucket",
+                "policy"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering BucketPolicy resources.\n",
+                "properties": {
+                    "bucket": {
+                        "type": "string",
+                        "description": "The name of the bucket."
+                    },
+                    "policy": {
+                        "type": "string",
+                        "description": "The policy to attach to the bucket."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "objsto:index/bucketVersioning:BucketVersioning": {
+            "description": "A bucket versioning resource. Note that there can only be one versioning configuration per bucket. Deleting this resource will set versioning to suspended.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as objsto from \"@azshoy/pulumi-objsto\";\n\nconst example = new objsto.Bucket(\"example\", {bucket: \"example\"});\nconst exampleBucketVersioning = new objsto.BucketVersioning(\"example\", {\n    bucket: example.bucket,\n    versioningConfiguration: {\n        status: \"Enabled\",\n    },\n});\n```\n```python\nimport pulumi\nimport pulumi_objsto as objsto\n\nexample = objsto.Bucket(\"example\", bucket=\"example\")\nexample_bucket_versioning = objsto.BucketVersioning(\"example\",\n    bucket=example.bucket,\n    versioning_configuration={\n        \"status\": \"Enabled\",\n    })\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing Pulumi;\nusing Objsto = Azshoy.Objsto;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = new Objsto.Index.Bucket(\"example\", new()\n    {\n        Bucket = \"example\",\n    });\n\n    var exampleBucketVersioning = new Objsto.Index.BucketVersioning(\"example\", new()\n    {\n        Bucket = example.Bucket,\n        VersioningConfiguration = new Objsto.Inputs.BucketVersioningVersioningConfigurationArgs\n        {\n            Status = \"Enabled\",\n        },\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"github.com/azshoy/pulumi-upcloud-objsto/sdk/go/objsto\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\texample, err := objsto.NewBucket(ctx, \"example\", \u0026objsto.BucketArgs{\n\t\t\tBucket: pulumi.String(\"example\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\t_, err = objsto.NewBucketVersioning(ctx, \"example\", \u0026objsto.BucketVersioningArgs{\n\t\t\tBucket: example.Bucket,\n\t\t\tVersioningConfiguration: \u0026objsto.BucketVersioningVersioningConfigurationArgs{\n\t\t\t\tStatus: pulumi.String(\"Enabled\"),\n\t\t\t},\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.objsto.Bucket;\nimport com.pulumi.objsto.BucketArgs;\nimport com.pulumi.objsto.BucketVersioning;\nimport com.pulumi.objsto.BucketVersioningArgs;\nimport com.pulumi.objsto.inputs.BucketVersioningVersioningConfigurationArgs;\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var example = new Bucket(\"example\", BucketArgs.builder()\n            .bucket(\"example\")\n            .build());\n\n        var exampleBucketVersioning = new BucketVersioning(\"exampleBucketVersioning\", BucketVersioningArgs.builder()\n            .bucket(example.bucket())\n            .versioningConfiguration(BucketVersioningVersioningConfigurationArgs.builder()\n                .status(\"Enabled\")\n                .build())\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  example:\n    type: objsto:Bucket\n    properties:\n      bucket: example\n  exampleBucketVersioning:\n    type: objsto:BucketVersioning\n    name: example\n    properties:\n      bucket: ${example.bucket}\n      versioningConfiguration:\n        status: Enabled\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "properties": {
+                "bucket": {
+                    "type": "string",
+                    "description": "The name of the bucket for which to configure versioning."
+                },
+                "versioningConfiguration": {
+                    "$ref": "#/types/objsto:index/BucketVersioningVersioningConfiguration:BucketVersioningVersioningConfiguration",
+                    "description": "A versioning configuration to apply to the bucket."
+                }
+            },
+            "required": [
+                "bucket"
+            ],
+            "inputProperties": {
+                "bucket": {
+                    "type": "string",
+                    "description": "The name of the bucket for which to configure versioning."
+                },
+                "versioningConfiguration": {
+                    "$ref": "#/types/objsto:index/BucketVersioningVersioningConfiguration:BucketVersioningVersioningConfiguration",
+                    "description": "A versioning configuration to apply to the bucket."
+                }
+            },
+            "requiredInputs": [
+                "bucket"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering BucketVersioning resources.\n",
+                "properties": {
+                    "bucket": {
+                        "type": "string",
+                        "description": "The name of the bucket for which to configure versioning."
+                    },
+                    "versioningConfiguration": {
+                        "$ref": "#/types/objsto:index/BucketVersioningVersioningConfiguration:BucketVersioningVersioningConfiguration",
+                        "description": "A versioning configuration to apply to the bucket."
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "objsto:index/object:Object": {
+            "description": "A object resource that represents an object stored in a bucket.\n\n## Example Usage\n\n\u003c!--Start PulumiCodeChooser --\u003e\n```typescript\nimport * as pulumi from \"@pulumi/pulumi\";\nimport * as objsto from \"@azshoy/pulumi-objsto\";\n\nconst example = new objsto.Bucket(\"example\", {bucket: \"example\"});\nconst exampleObject = new objsto.Object(\"example\", {\n    bucket: example.bucket,\n    key: \"hello.json\",\n    content: JSON.stringify({\n        message: \"Hello objsto!\",\n    }),\n});\n```\n```python\nimport pulumi\nimport json\nimport pulumi_objsto as objsto\n\nexample = objsto.Bucket(\"example\", bucket=\"example\")\nexample_object = objsto.Object(\"example\",\n    bucket=example.bucket,\n    key=\"hello.json\",\n    content=json.dumps({\n        \"message\": \"Hello objsto!\",\n    }))\n```\n```csharp\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.Text.Json;\nusing Pulumi;\nusing Objsto = Azshoy.Objsto;\n\nreturn await Deployment.RunAsync(() =\u003e \n{\n    var example = new Objsto.Index.Bucket(\"example\", new()\n    {\n        Bucket = \"example\",\n    });\n\n    var exampleObject = new Objsto.Index.Object(\"example\", new()\n    {\n        Bucket = example.Bucket,\n        Key = \"hello.json\",\n        Content = JsonSerializer.Serialize(new Dictionary\u003cstring, object?\u003e\n        {\n            [\"message\"] = \"Hello objsto!\",\n        }),\n    });\n\n});\n```\n```go\npackage main\n\nimport (\n\t\"encoding/json\"\n\n\t\"github.com/azshoy/pulumi-upcloud-objsto/sdk/go/objsto\"\n\t\"github.com/pulumi/pulumi/sdk/v3/go/pulumi\"\n)\n\nfunc main() {\n\tpulumi.Run(func(ctx *pulumi.Context) error {\n\t\texample, err := objsto.NewBucket(ctx, \"example\", \u0026objsto.BucketArgs{\n\t\t\tBucket: pulumi.String(\"example\"),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\ttmpJSON0, err := json.Marshal(map[string]interface{}{\n\t\t\t\"message\": \"Hello objsto!\",\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\tjson0 := string(tmpJSON0)\n\t\t_, err = objsto.NewObject(ctx, \"example\", \u0026objsto.ObjectArgs{\n\t\t\tBucket:  example.Bucket,\n\t\t\tKey:     pulumi.String(\"hello.json\"),\n\t\t\tContent: pulumi.String(pulumi.String(json0)),\n\t\t})\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n\t\treturn nil\n\t})\n}\n```\n```java\npackage generated_program;\n\nimport com.pulumi.Context;\nimport com.pulumi.Pulumi;\nimport com.pulumi.core.Output;\nimport com.pulumi.objsto.Bucket;\nimport com.pulumi.objsto.BucketArgs;\nimport com.pulumi.objsto.Object;\nimport com.pulumi.objsto.ObjectArgs;\nimport static com.pulumi.codegen.internal.Serialization.*;\nimport java.util.List;\nimport java.util.ArrayList;\nimport java.util.Map;\nimport java.io.File;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\n\npublic class App {\n    public static void main(String[] args) {\n        Pulumi.run(App::stack);\n    }\n\n    public static void stack(Context ctx) {\n        var example = new Bucket(\"example\", BucketArgs.builder()\n            .bucket(\"example\")\n            .build());\n\n        var exampleObject = new Object(\"exampleObject\", ObjectArgs.builder()\n            .bucket(example.bucket())\n            .key(\"hello.json\")\n            .content(serializeJson(\n                jsonObject(\n                    jsonProperty(\"message\", \"Hello objsto!\")\n                )))\n            .build());\n\n    }\n}\n```\n```yaml\nresources:\n  example:\n    type: objsto:Bucket\n    properties:\n      bucket: example\n  exampleObject:\n    type: objsto:Object\n    name: example\n    properties:\n      bucket: ${example.bucket}\n      key: hello.json\n      content:\n        fn::toJSON:\n          message: Hello objsto!\n```\n\u003c!--End PulumiCodeChooser --\u003e\n",
+            "properties": {
+                "bucket": {
+                    "type": "string",
+                    "description": "The name of the bucket where to store the object."
+                },
+                "content": {
+                    "type": "string",
+                    "description": "The content of the object."
+                },
+                "key": {
+                    "type": "string",
+                    "description": "The key of the object."
+                },
+                "url": {
+                    "type": "string",
+                    "description": "The URL of the object."
+                },
+                "versionId": {
+                    "type": "string",
+                    "description": "The version ID of the object. This is only set if the bucket has versioning enabled."
+                }
+            },
+            "required": [
+                "bucket",
+                "content",
+                "key",
+                "url",
+                "versionId"
+            ],
+            "inputProperties": {
+                "bucket": {
+                    "type": "string",
+                    "description": "The name of the bucket where to store the object."
+                },
+                "content": {
+                    "type": "string",
+                    "description": "The content of the object."
+                },
+                "key": {
+                    "type": "string",
+                    "description": "The key of the object."
+                }
+            },
+            "requiredInputs": [
+                "bucket",
+                "content",
+                "key"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Object resources.\n",
+                "properties": {
+                    "bucket": {
+                        "type": "string",
+                        "description": "The name of the bucket where to store the object."
+                    },
+                    "content": {
+                        "type": "string",
+                        "description": "The content of the object."
+                    },
+                    "key": {
+                        "type": "string",
+                        "description": "The key of the object."
+                    },
+                    "url": {
+                        "type": "string",
+                        "description": "The URL of the object."
+                    },
+                    "versionId": {
+                        "type": "string",
+                        "description": "The version ID of the object. This is only set if the bucket has versioning enabled."
+                    }
+                },
+                "type": "object"
+            }
+        }
+    },
+    "functions": {
+        "pulumi:providers:objsto/terraformConfig": {
+            "description": "This function returns a Terraform config object with terraform-namecased keys,to be used with the Terraform Module Provider.",
+            "inputs": {
+                "properties": {
+                    "__self__": {
+                        "type": "ref",
+                        "$ref": "#/provider"
+                    }
+                },
+                "type": "pulumi:providers:objsto/terraformConfig",
+                "required": [
+                    "__self__"
+                ]
+            },
+            "outputs": {
+                "properties": {
+                    "result": {
+                        "additionalProperties": {
+                            "$ref": "pulumi.json#/Any"
+                        },
+                        "type": "object"
+                    }
+                },
+                "required": [
+                    "result"
+                ],
+                "type": "object"
+            }
+        }
+    }
+}

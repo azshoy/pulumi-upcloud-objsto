@@ -1,0 +1,51 @@
+{
+    "auto-aliasing": {
+        "resources": {
+            "objsto_bucket": {
+                "current": "objsto:index/bucket:Bucket"
+            },
+            "objsto_bucket_cors_configuration": {
+                "current": "objsto:index/bucketCors:BucketCors",
+                "fields": {
+                    "cors_rule": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "allowed_headers": {
+                                    "maxItemsOne": false
+                                },
+                                "allowed_methods": {
+                                    "maxItemsOne": false
+                                },
+                                "allowed_origins": {
+                                    "maxItemsOne": false
+                                },
+                                "expose_headers": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "objsto_bucket_lifecycle_configuration": {
+                "current": "objsto:index/bucketLifecycle:BucketLifecycle",
+                "fields": {
+                    "rule": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "objsto_bucket_policy": {
+                "current": "objsto:index/bucketPolicy:BucketPolicy"
+            },
+            "objsto_bucket_versioning": {
+                "current": "objsto:index/bucketVersioning:BucketVersioning"
+            },
+            "objsto_object": {
+                "current": "objsto:index/object:Object"
+            }
+        }
+    },
+    "auto-settings": {}
+}

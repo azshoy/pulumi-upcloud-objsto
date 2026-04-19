@@ -1,0 +1,37 @@
+# Build artifacts
+bin/
+dist/
+
+# Make sentinels
+.make/
+
+# Pulumi local state
+.pulumi/
+
+# Generated SDKs. The Go SDK is committed so consumers can `go get` via the
+# repo subpath (github.com/azshoy/pulumi-upcloud-objsto/sdk/go/objsto@vX.Y.Z).
+# The non-Go SDKs are regenerated and published via package registries per
+# release, so there's no need to track them.
+sdk/python/
+sdk/nodejs/
+sdk/dotnet/
+sdk/java/
+
+# NuGet local source
+nuget/
+
+# Python venvs
+venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+yarn.lock
+
+# Pulumi stack state (use remote backends)
+Pulumi.*.yaml
+
+# macOS
+.DS_Store
+/examples/go/go

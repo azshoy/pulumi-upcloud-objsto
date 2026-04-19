@@ -1,0 +1,6 @@
+{
+  "resource": true,
+  "name": "objsto",
+  "version": "0.1.0-alpha.0+dev",
+  "server": "https://github.com/azshoy/pulumi-upcloud-objsto/releases/download/v${VERSION}/"
+}
